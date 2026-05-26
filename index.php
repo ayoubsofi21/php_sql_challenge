@@ -46,3 +46,32 @@ try {
 
 </body>
 </html>
+
+
+<?php 
+    $sql="select products.name,order_items.order_id,order_items.quantity from products join order_items on products.id=order_items.product_id";
+    $stmt=$pdo->query($sql);
+    $results=$stmt->fetchAll(PDO::FETCH_OBJ);
+?>
+
+
+<div class="max-w-4xl mx-auto overflow-x-auto rounded-lg border border-gray-200 shadow-sm bg-white">
+      <table class="w-full border-collapse text-left text-sm text-gray-500">
+        <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wider text-gray-700">
+          <tr>
+            <th scope="col" class="px-6 py-4">Name</th>
+            <th scope="col" class="px-6 py-4">order_id</th>
+            <th scope="col" class="px-6 py-4">quantity</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 font-medium text-gray-900">
+            <?php foreach($results as $result) { ?>
+          <tr class="hover:bg-gray-50 transition-colors">
+            <td class="px-6 py-4 whitespace-nowrap font-semibold"><?php echo $result->name; ?></td>
+            <td class="px-6 py-4 whitespace-nowrap text-gray-500"><?php echo $result->order_id; ?></td>
+            <td class="px-6 py-4 whitespace-nowrap text-green-600 font-semibold"><?php echo $result->quantity ;?></td>
+          </tr>
+          <?php }?>
+        </tbody>
+      </table>
+    </div>

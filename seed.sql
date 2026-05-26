@@ -52,3 +52,5 @@ SELECT * FROM users;
 select users.id,users.name,count(*),SUM(orders.amount) from users 
 join orders on users.id=orders.user_id 
 group by users.name;
+select products.name,order_items.order_id,order_items.quantity from products 
+join order_items on products.id=order_items.product_id
